@@ -14,6 +14,7 @@ RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
         python3 \
         bash \
         openssh-client \
+        sshpass \
         rsync \
         curl \
         jq \
@@ -34,14 +35,15 @@ RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
         /home/container/downloads/incomplete \
         /home/container/scripts \
         /home/container/logs \
+        /usr/local/share/transmission \
     && chown -R container:container /home/container
 
 COPY transmission-entrypoint /usr/local/bin/transmission-entrypoint
-COPY transmission-torrent-done /usr/local/bin/transmission-torrent-done
+COPY on-complete.example.sh /usr/local/share/transmission/on-complete.example.sh
 
 RUN chmod 0755 \
     /usr/local/bin/transmission-entrypoint \
-    /usr/local/bin/transmission-torrent-done
+    /usr/local/share/transmission/on-complete.example.sh
 
 WORKDIR /home/container
 

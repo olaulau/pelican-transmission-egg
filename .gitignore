@@ -1,0 +1,10 @@
+# Configuration locale et secrets
+/management/config.php
+
+# Données générées par le webhook
+/management/data/*
+!/management/data/.gitkeep
+
+# Journaux
+/management/logs/*
+!/management/logs/.gitkeep
